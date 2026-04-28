@@ -24,8 +24,13 @@ const JWT_SECRET = process.env.JWT_SECRET || 'seatbook_super_secret_key_2026';
 
 // ── Middleware ────────────────────────────────────────────────────────────────
 
-// Allow the Vite dev server (http://localhost:5173) to call this API
-app.use(cors({ origin: 'http://localhost:5173' }));
+// Allow localhost (dev) and any Vercel domain (production/preview)
+app.use(cors({
+  origin: [
+    /^http:\/\/localhost:\d+$/,     // local dev (any port)
+    /^https:\/\/.*\.vercel\.app$/,  // vercel preview + production
+  ]
+}));
 app.use(express.json());
 
 

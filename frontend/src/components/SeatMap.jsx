@@ -15,7 +15,7 @@ import { useParams, Link, useNavigate }      from 'react-router-dom';
 import { useAuth }                            from '../context/AuthContext';
 import ConfirmModal                           from './ConfirmModal';
 
-const API_BASE = 'http://localhost:5000';
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:5000';
 
 function groupByRow(seats) {
   return seats.reduce((acc, seat) => {
